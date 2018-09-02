@@ -26,3 +26,5 @@ Remove unnecessary stuff from WordPress
 https://wordpress.org/plugins/wp-disable/
 
 Make Website installer https://wordpress.org/plugins/duplicator/
+
+Combine CSS and JS automatically https://wordpress.org/plugins/merge-minify-refresh/
