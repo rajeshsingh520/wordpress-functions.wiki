@@ -22,7 +22,7 @@ https://wordpress.org/plugins/so-page-builder-animate/
 Responsive Menu
 https://wordpress.org/plugins/responsive-menu/
 
-Remove unnecessory stuff from wordpress
+Remove unnecessary stuff from WordPress
 https://wordpress.org/plugins/wp-disable/
 
-Make Website Dinstaller https://wordpress.org/plugins/duplicator/
+Make Website installer https://wordpress.org/plugins/duplicator/
