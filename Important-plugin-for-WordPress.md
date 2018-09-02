@@ -24,3 +24,5 @@ https://wordpress.org/plugins/responsive-menu/
 
 Remove unnecessory stuff from wordpress
 https://wordpress.org/plugins/wp-disable/
+
+Make Website Dinstaller https://wordpress.org/plugins/duplicator/
