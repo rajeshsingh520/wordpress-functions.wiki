@@ -30,3 +30,5 @@ Make Website installer https://wordpress.org/plugins/duplicator/
 Combine CSS and JS automatically https://wordpress.org/plugins/merge-minify-refresh/
 
 Lazy load for WordPress https://wordpress.org/plugins/a3-lazy-load/
+
+Repeatable Custom Field https://wordpress.org/plugins/custom-field-suite/
