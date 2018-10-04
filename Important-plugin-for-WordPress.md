@@ -32,3 +32,5 @@ Combine CSS and JS automatically https://wordpress.org/plugins/merge-minify-refr
 Lazy load for WordPress https://wordpress.org/plugins/a3-lazy-load/
 
 Repeatable Custom Field https://wordpress.org/plugins/custom-field-suite/
+
+URL Rewrite plugin https://wordpress.org/plugins/custom-permalinks/
