@@ -35,4 +35,4 @@ Repeatable Custom Field https://wordpress.org/plugins/custom-field-suite/
 
 Change permalink https://wordpress.org/plugins/custom-permalinks/
 
-WP-Sweep (WordPress database optimized) https://wordpress.org/plugins/wp-sweep/
+WP-Optimize (WordPress database optimized) https://wordpress.org/plugins/wp-optimize/
