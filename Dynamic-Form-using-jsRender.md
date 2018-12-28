@@ -26,3 +26,44 @@
         </div>
         </script>
 ```
+
+# Js code
+
+```js
+jQuery(document).ready(function($){
+		var count = (general_push_list.length == 0) ? 0 : general_push_list.length+1;
+		
+		if(typeof general_push_list != 'undefined'){
+		jQuery("#push-resource-list").append(
+				
+			jQuery("#resource_tmpl").render(
+				
+					general_push_list.map(function(val,index){
+						return {count:index, url: val.url, as: val.as};
+					})
+				
+			)
+
+		);
+		}
+		
+		$("#add_resource_to_push").click(function(){
+			var data = {
+				count: count,
+				url:"",
+				as:""
+			}
+			var template = $.templates("#resource_tmpl");
+			var htmlOutput = template.render(data);
+			$( "#push-resource-list" ).append(htmlOutput);
+			count++
+		});
+
+		$(document).on("click",".remove_resource_to_push", function(){
+			var selected = $(this).parent().parent().parent();
+			selected.remove();
+			count--;
+		});
+	});
+
+```
