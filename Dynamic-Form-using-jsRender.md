@@ -31,9 +31,8 @@
 
 ```js
 jQuery(document).ready(function($){
-		var count = (general_push_list.length == 0) ? 0 : general_push_list.length+1;
-		
 		if(typeof general_push_list != 'undefined'){
+                var count = (general_push_list.length == 0) ? 0 : general_push_list.length+1;
 		jQuery("#push-resource-list").append(
 				
 			jQuery("#resource_tmpl").render(
