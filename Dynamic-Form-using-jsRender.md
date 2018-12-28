@@ -1,5 +1,5 @@
 # Template file
-```
+```html
 <script id="resource_tmpl" type="text/x-jsrender">
         <div class="pisol_grid">
             <div class="pisol_grid">
