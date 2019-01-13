@@ -30,39 +30,76 @@
 # Js code
 
 ```js
-jQuery(document).ready(function($){
-		if(typeof general_push_list != 'undefined'){
-                var count = (general_push_list.length == 0) ? 0 : general_push_list.length+1;
-		jQuery("#push-resource-list").append(
-				
-			jQuery("#resource_tmpl").render(
-				
-					general_push_list.map(function(val,index){
-						return {count:index, url: val.url, as: val.as};
-					})
-				
-			)
+function pi_new_field(
+      stored_value_array,
+      list_container,
+      tmpl,
+      add_btn,
+      default_data,
+      remove_row
+    ) {
+      this.stored_value_array = stored_value_array;
+      this.list_container = list_container;
+      this.tmpl = tmpl;
+      this.add_btn = add_btn;
+      this.default_data = default_data;
+      this.remove_row = remove_row;
+      /**
+       * populating based on stored value
+       */
+      if (typeof window[this.stored_value_array] != "undefined") {
+        this.count =
+          window[this.stored_value_array].length == 0
+            ? 0
+            : window[this.stored_value_array].length;
 
-		);
-		}
-		
-		$("#add_resource_to_push").click(function(){
-			var data = {
-				count: count,
-				url:"",
-				as:""
-			}
-			var template = $.templates("#resource_tmpl");
-			var htmlOutput = template.render(data);
-			$( "#push-resource-list" ).append(htmlOutput);
-			count++
-		});
+        jQuery("#" + this.list_container).append(
+          jQuery("#" + this.tmpl).render(
+            window[this.stored_value_array].map(function(val, index) {
+              console.log({ count: index, value: val });
+              return { count: index, value: val };
+            })
+          )
+        );
+      }
 
-		$(document).on("click",".remove_resource_to_push", function(){
-			var selected = $(this).parent().parent().parent();
-			selected.remove();
-			count--;
-		});
-	});
+      /**
+       * Adding
+       */
+      $("#" + this.add_btn).click(() => {
+        var data = {
+          count: this.count,
+          value: this.default_data
+        };
+        var template = $.templates("#" + this.tmpl);
+        var htmlOutput = template.render(data);
+        $("#" + this.list_container).append(htmlOutput);
+        this.count++;
+      });
 
+      /**
+       * Removing
+       */
+      $(document).on("click", "." + this.remove_row, e => {
+        var selected = $(e.currentTarget).parent();
+        selected.remove();
+        this.count--;
+      });
+    }
+
+    /**
+     * general push list resources
+     */
+    new pi_new_field(
+      "general_push_list",
+      "push-resource-list",
+      "resource_tmpl",
+      "add_resource_to_push",
+      {
+        url: "",
+        as: "",
+        to: ""
+      },
+      "remove_resource_to_push"
+    );
 ```
