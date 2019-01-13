@@ -1,28 +1,27 @@
 # Template file
 ```html
 <script id="resource_tmpl" type="text/x-jsrender">
-        <div class="pisol_grid">
-            <div class="pisol_grid">
-                <div>
-                    <a class="button remove_resource_to_push" href="javascript:void(0);"><span class="dashicons dashicons-dismiss pi-icon"></span>Remove</a>
-                </div>
-                <div>
-                    <select name="http2_push_general_list[{{: count}}][as]" data-link="{{: as}}">
-                        <option value="script" {{if as == 'script'}}selected="selected"{{/if}}>script</option>
-                        <option value="style" {{if as == 'style'}}selected="selected"{{/if}}>style</option>
-                        <option value="audio" {{if as == 'audio'}}selected="selected"{{/if}}>audio</option>
-                        <option value="embed" {{if as == 'embed'}}selected="selected"{{/if}}>embed</option>
-                        <option value="fetch" {{if as == 'fetch'}}selected="selected"{{/if}}>fetch</option>
-                        <option value="font" {{if as == 'font'}}selected="selected"{{/if}}>font</option>
-                        <option value="image" {{if as == 'image'}}selected="selected"{{/if}}>image</option>
-                        <option value="object" {{if as == 'object'}}selected="selected"{{/if}}>object</option>
-                        <option value="video" {{if as == 'video'}}selected="selected"{{/if}}>video</option>
-                    </select>
-                </div>
-            </div>
-            <div class="w100">
-                <input type='text' name="http2_push_general_list[{{: count}}][url]" value="{{: url}}">
-            </div>
+        <div class="flex">
+        <input required type='text' class="url" name="http2_push_general_list[{{: count}}][url]" value="{{: value.url}}" placeholder="Full url of resource">
+        <select required name="http2_push_general_list[{{: count}}][as]">
+                        <option disabled><?php _e('Select Resource Type', 'http2-push-content'); ?></option>
+                        <option value="script" {{if value.as == 'script'}}selected="selected"{{/if}}>script</option>
+                        <option value="style" {{if value.as == 'style'}}selected="selected"{{/if}}>style</option>
+                        <option value="audio" {{if value.as == 'audio'}}selected="selected"{{/if}}>audio</option>
+                        <option value="embed" {{if value.as == 'embed'}}selected="selected"{{/if}}>embed</option>
+                        <option value="fetch" {{if value.as == 'fetch'}}selected="selected"{{/if}}>fetch</option>
+                        <option value="font" {{if value.as == 'font'}}selected="selected"{{/if}}>font</option>
+                        <option value="image" {{if value.as == 'image'}}selected="selected"{{/if}}>image</option>
+                        <option value="object" {{if value.as == 'object'}}selected="selected"{{/if}}>object</option>
+                        <option value="video" {{if value.as == 'video'}}selected="selected"{{/if}}>video</option>
+        </select>
+        <select required name="http2_push_general_list[{{: count}}][to]">
+                        <option disabled><?php _e('Select Push/Pull', 'http2-push-content'); ?></option>
+                        <option value="push-preload" {{if value.to == 'push-preload'}}selected="selected"{{/if}}>Push and Preload</option>
+                        <option value="push" {{if value.to == 'push'}}selected="selected"{{/if}}>Push</option>
+                        <option value="preload" {{if value.to == 'preload'}}selected="selected"{{/if}}>Preload</option>
+        </select>
+        <a class="remove_resource_to_push" href="javascript:void(0);"><span class="dashicons dashicons-trash pi-icon"></span></a>
         </div>
         </script>
 ```
