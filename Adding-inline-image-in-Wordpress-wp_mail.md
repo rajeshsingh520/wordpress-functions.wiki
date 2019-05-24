@@ -1,5 +1,6 @@
 
 ## This will add the image ready to use for inline
+```
 function attachInlineImage() {  
     global $phpmailer;  
     $file = WP_CONTENT_DIR . '/uploads/2019/03/hoodie-with-pocket-2.jpg'; //phpmailer will load this file  
@@ -11,7 +12,9 @@ function attachInlineImage() {
   }  
   
  add_action('phpmailer_init','attachInlineImage');
+```
 
 ## Using the attached image in wp_mail message part 
-
+```
 <img src="cid:hoodie-with-pocket-2">
+```
