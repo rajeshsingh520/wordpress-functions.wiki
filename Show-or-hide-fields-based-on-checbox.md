@@ -1,4 +1,4 @@
-`
+```javascript
 function showOrhideWhenEnabled(elements_to_hide_show, based_on_this_element, what_to_do = "show") {
 		jQuery(based_on_this_element).on("change", function () {
 			if (what_to_do == "show") {
@@ -22,4 +22,4 @@ function showOrhideWhenEnabled(elements_to_hide_show, based_on_this_element, wha
 
 		jQuery(based_on_this_element).trigger('change');
 	}
-`
+```
